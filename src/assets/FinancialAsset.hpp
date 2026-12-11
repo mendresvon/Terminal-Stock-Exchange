@@ -7,7 +7,7 @@
 #include "types/Types.hpp"
 
 // ─────────────────────────────────────────────────────────────────
-//  FinancialAsset  —  Abstract Base Class for all tradeable assets
+//  FinancialAsset: Abstract Base Class for all tradeable assets
 // ─────────────────────────────────────────────────────────────────
 //
 //  Derived classes: Stock, Crypto, ETF
@@ -63,7 +63,7 @@ public:
         }
     }
 
-    /// Stub display — Epic 4 will replace this with a full ANSI panel.
+    /// Stub display: Epic 4 will replace this with a full ANSI panel.
     virtual void display() const {
         std::cout << "  [" << symbol << "] "
                   << name

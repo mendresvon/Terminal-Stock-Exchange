@@ -3,7 +3,7 @@
 #include "FinancialAsset.hpp"
 
 // ─────────────────────────────────────────────────────
-//  Stock  —  Equities with moderate daily volatility
+//  Stock: Equities with moderate daily volatility
 // ─────────────────────────────────────────────────────
 
 class Stock : public FinancialAsset {

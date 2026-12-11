@@ -12,13 +12,13 @@ class Account;
 class MarketEngine;
 
 // ─────────────────────────────────────────────────────────────────────────
-//  FileManager  —  Stateless I/O service for the Terminal Stock Exchange
+//  FileManager: Stateless I/O service for the Terminal Stock Exchange
 //
 //  All methods are static.  The three data files live in data/:
 //
-//    data/market_data.txt  — asset registry + 30-day price deques + day
-//    data/accounts.txt     — all user accounts (cash, portfolio, cost basis)
-//    data/trade_logs.txt   — append-only transaction log
+//    data/market_data.txt: asset registry + 30-day price deques + day
+//    data/accounts.txt:    all user accounts (cash, portfolio, cost basis)
+//    data/trade_logs.txt:  append-only transaction log
 //
 //  File format: pipe-delimited plain text.  See FileManager.cpp for the
 //  exact grammar of each section.
@@ -58,5 +58,5 @@ private:
     static constexpr const char* ACCOUNTS_FILE   = "data/accounts.txt";
     static constexpr const char* TRADE_LOG_FILE  = "data/trade_logs.txt";
 
-    FileManager() = delete;  ///< Static-only class — no instances
+    FileManager() = delete;  ///< Static-only class: no instances
 };

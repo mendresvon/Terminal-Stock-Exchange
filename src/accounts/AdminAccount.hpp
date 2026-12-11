@@ -8,7 +8,7 @@
 class MarketEngine;
 
 // ────────────────────────────────────────────────────────────────
-//  AdminAccount  —  Elevated account with market management powers
+//  AdminAccount: Elevated account with market management powers
 // ────────────────────────────────────────────────────────────────
 
 class AdminAccount : public Account {

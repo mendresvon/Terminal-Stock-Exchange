@@ -15,5 +15,5 @@ double ETF::calculateVolatility() const {
 }
 
 double ETF::getTradingFee() const {
-    return 0.0003; // 0.03 % — very low expense ratio for ETFs
+    return 0.0003; // 0.03 %: very low expense ratio for ETFs
 }

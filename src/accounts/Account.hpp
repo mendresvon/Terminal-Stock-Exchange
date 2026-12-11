@@ -8,7 +8,7 @@
 #include "types/Types.hpp"
 
 // ─────────────────────────────────────────────────────────────────
-//  Account  —  Abstract Base Class for all user account types
+//  Account: Abstract Base Class for all user account types
 // ─────────────────────────────────────────────────────────────────
 //
 //  Derived classes: PlayerTrader, AdminAccount
@@ -18,7 +18,7 @@
 //  • passwordHash uses std::hash<std::string>.
 //    TODO: upgrade to FNV-1a or bcrypt before any real deployment.
 //  • portfolio is an unordered_map<symbol, qty> for O(1) lookup.
-//  • tradeHistory is a std::vector<TransactionRecord> — Epic 3 will
+//  • tradeHistory is a std::vector<TransactionRecord>: Epic 3 will
 //    flush this to data/trade_logs.txt on save.
 
 class Account {
@@ -33,7 +33,7 @@ protected:
     /// symbol → weighted-average purchase cost per unit
     std::unordered_map<std::string, double> avgCostBasis;
 
-    // TODO: upgrade hash — std::hash is NOT cryptographically secure
+    // TODO: upgrade hash; std::hash is NOT cryptographically secure
     static std::string hashPassword(const std::string& password) {
         std::hash<std::string> hasher;
         return std::to_string(hasher(password));
@@ -80,7 +80,7 @@ public:
         avgCostBasis = basis;
     }
 
-    /// Directly sets the stored password hash (FileManager use only — bypasses
+    /// Directly sets the stored password hash (FileManager use only: bypasses
     /// hashing so a hash loaded from disk is not double-hashed).
     void setPasswordHashDirect(const std::string& hash) {
         passwordHash = hash;

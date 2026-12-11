@@ -101,7 +101,7 @@ bool FileManager::saveMarket(const MarketEngine& engine) {
 
 bool FileManager::loadMarket(MarketEngine& engine) {
     std::ifstream ifs(MARKET_FILE);
-    if (!ifs) return false;   // file doesn't exist yet — first run
+    if (!ifs) return false;   // file doesn't exist yet: first run
 
     engine.clearAssets();
 
@@ -140,14 +140,14 @@ bool FileManager::loadMarket(MarketEngine& engine) {
             // We serialise volatility only via the asset type default.
             // Use a neutral volatility here; real volatility is baked into
             // the Stock class default (0.02).  For custom-added stocks we
-            // store the type string only — acceptable for a simulation.
+            // store the type string only: acceptable for a simulation.
             asset = std::make_shared<Stock>(sym, name, initPrice);
         } else if (type == "CRYPTO") {
             asset = std::make_shared<Crypto>(sym, name, initPrice);
         } else if (type == "ETF") {
             asset = std::make_shared<ETF>(sym, name, initPrice);
         } else {
-            continue;   // Unknown type — skip
+            continue;   // Unknown type: skip
         }
 
         // Replay historical prices into the asset's deque (except the last,
@@ -210,7 +210,7 @@ bool FileManager::saveAccounts(const std::vector<std::shared_ptr<Account>>& acco
 std::vector<std::shared_ptr<Account>> FileManager::loadAccounts() {
     std::vector<std::shared_ptr<Account>> accounts;
     std::ifstream ifs(ACCOUNTS_FILE);
-    if (!ifs) return accounts;   // first run — no file yet
+    if (!ifs) return accounts;   // first run: no file yet
 
     std::string line;
     while (std::getline(ifs, line)) {
@@ -230,7 +230,7 @@ std::vector<std::shared_ptr<Account>> FileManager::loadAccounts() {
         std::shared_ptr<Account> acct;
 
         if (type == "PLAYER") {
-            // Construct with empty password — we will manually set the hash
+            // Construct with empty password: we will manually set the hash
             auto player = std::make_shared<PlayerTrader>(username, "", cash);
             // Restore the stored hash directly (bypass re-hashing)
             player->setPasswordHashDirect(passwordHash);
