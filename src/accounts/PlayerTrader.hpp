@@ -3,7 +3,7 @@
 #include "Account.hpp"
 
 // ─────────────────────────────────────────────────────────────
-//  PlayerTrader  —  Human-controlled trading account
+//  PlayerTrader: Human-controlled trading account
 // ─────────────────────────────────────────────────────────────
 
 class PlayerTrader : public Account {

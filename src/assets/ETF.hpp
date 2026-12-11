@@ -6,7 +6,7 @@
 #include "FinancialAsset.hpp"
 
 // ──────────────────────────────────────────────────────────────────
-//  ETF  —  Exchange-Traded Fund with low volatility and a basket
+//  ETF: Exchange-Traded Fund with low volatility and a basket
 // ──────────────────────────────────────────────────────────────────
 
 class ETF : public FinancialAsset {

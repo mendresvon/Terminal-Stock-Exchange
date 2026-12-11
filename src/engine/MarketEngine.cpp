@@ -48,7 +48,7 @@ MarketEngine::getAssets() const {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-//  listAssets()  —  Sorted, formatted market table
+//  listAssets(): Sorted, formatted market table
 // ─────────────────────────────────────────────────────────────────────────
 
 void MarketEngine::listAssets() const {
@@ -179,7 +179,7 @@ std::shared_ptr<Account> MarketEngine::getCurrentUser() const {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-//  stepDay()  —  Random Walk Price Engine
+//  stepDay(): Random Walk Price Engine
 //
 //  Algorithm (per asset)
 //  ─────────────────────
@@ -189,7 +189,7 @@ std::shared_ptr<Account> MarketEngine::getCurrentUser() const {
 //
 //  After all prices update, a Bernoulli(0.10) trial determines whether
 //  a news event fires.  If so, applyNewsEvent() selects one random asset
-//  and applies an additional ±15–40 % shock with a printed headline.
+//  and applies an additional ±15 to 40 % shock with a printed headline.
 // ─────────────────────────────────────────────────────────────────────────
 
 void MarketEngine::stepDay() {

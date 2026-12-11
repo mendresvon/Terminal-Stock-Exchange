@@ -5,7 +5,7 @@
 #include <vector>
 
 // ─────────────────────────────────────────────────────────────────────
-//  Terminal  —  ANSI color helpers and ASCII box-drawing utilities
+//  Terminal: ANSI color helpers and ASCII box-drawing utilities
 // ─────────────────────────────────────────────────────────────────────
 
 namespace Terminal {
@@ -71,7 +71,7 @@ void printChart(const std::deque<double>& history);
  * Returns a compact UTF-8 sparkline string built from block characters
  * (▁▂▃▄▅▆▇█).  The result is exactly @p width visible characters wide.
  * Coloured green if the last price >= first price in the visible window,
- * red otherwise.  Returns the raw string WITHOUT embedded ANSI — caller
+ * red otherwise.  Returns the raw string WITHOUT embedded ANSI: caller
  * wraps with the colour from sparklineColor().
  *
  * @param history  Price deque (any length ≥ 1).

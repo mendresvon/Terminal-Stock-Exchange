@@ -17,7 +17,7 @@ void clearScreen() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-//  printSplash()  —  one-time ASCII art welcome banner
+//  printSplash(): one-time ASCII art welcome banner
 // ─────────────────────────────────────────────────────────────────────────
 
 void printSplash() {
@@ -159,9 +159,9 @@ void printColored(const std::string& text, const char* color) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-//  printSparkline() / sparklineColor()  —  compact inline trend bar
+//  printSparkline() / sparklineColor(): compact inline trend bar
 //
-//  Uses UTF-8 block-element characters U+2581 – U+2588 (▁▂▃▄▅▆▇█).
+//  Uses UTF-8 block-element characters U+2581 to U+2588 (▁▂▃▄▅▆▇█).
 //  Each character is 3 bytes on disk but renders as 1 visible column.
 // ─────────────────────────────────────────────────────────────────────────
 
@@ -208,7 +208,7 @@ const char* sparklineColor(const std::deque<double>& history) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-//  printChart()  —  ASCII Line Chart
+//  printChart(): ASCII Line Chart
 //
 //  Layout (ROWS=12 high, up to 50 columns wide)
 //
@@ -227,7 +227,7 @@ const char* sparklineColor(const std::deque<double>& history) {
 
 void printChart(const std::deque<double>& history) {
     if (history.size() < 2) {
-        std::cout << "\n  " << DIM << "(Not enough data yet — advance more trading days)"
+        std::cout << "\n  " << DIM << "(Not enough data yet: advance more trading days)"
                   << RESET << "\n\n";
         return;
     }

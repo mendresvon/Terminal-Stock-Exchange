@@ -2,7 +2,7 @@
 #include "ui/Menu.hpp"
 
 // ─────────────────────────────────────────────────────────────────
-//  main — Entry point for the Terminal Stock Exchange
+//  main: Entry point for the Terminal Stock Exchange
 //
 //  Startup sequence (Epic 3):
 //    1. Attempt to load persisted state from data/.
@@ -22,7 +22,7 @@ int main() {
     bool loaded = engine.load();   // restore from data/ if available
 
     if (!loaded) {
-        // First run — seed default market + default admin account
+        // First run: seed default market + default admin account
         engine.seedDefaultAssets();
     }
 

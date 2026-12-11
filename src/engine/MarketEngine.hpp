@@ -11,7 +11,7 @@
 #include "accounts/Account.hpp"
 
 // ─────────────────────────────────────────────────────────────────────────
-//  MarketEngine  —  Central registry, simulation controller, and news desk
+//  MarketEngine: Central registry, simulation controller, and news desk
 //
 //  Epic 2 additions
 //  ────────────────
@@ -47,24 +47,24 @@ private:
     static constexpr double NEWS_SPIKE_MAX   = 0.40;  ///< Max event magnitude
 
     static constexpr std::array<const char*, 8> POSITIVE_HEADLINES = {{
-        " BEATS quarterly earnings by 20% — Analysts upgrade to BUY!",
+        " BEATS quarterly earnings by 20%. Analysts upgrade to BUY!",
         " announces massive $5B share buyback program!",
-        " signs landmark partnership deal — investors cheer!",
+        " signs landmark partnership deal: investors cheer!",
         " CEO unveils revolutionary product at investor day!",
         ": Hedge funds disclose major new long positions!",
-        " added to major index — passive demand explodes!",
+        " added to major index: passive demand explodes!",
         ": Short squeeze sends shares flying higher!",
-        " raises full-year guidance — Wall Street celebrates!"
+        " raises full-year guidance: Wall Street celebrates!"
     }};
 
     static constexpr std::array<const char*, 8> NEGATIVE_HEADLINES = {{
-        " MISSES earnings by 15% — stock collapses!",
+        " MISSES earnings by 15%: stock collapses!",
         ": CEO resigns unexpectedly amid accounting scandal!",
         " faces surprise SEC investigation!",
-        " issues profit warning — full-year guidance slashed!",
+        " issues profit warning: full-year guidance slashed!",
         ": Massive data breach exposes 50M customer records!",
         " faces sweeping regulatory crackdown!",
-        ": Class action lawsuit filed — shares crater!",
+        ": Class action lawsuit filed, shares crater!",
         ": Analyst downgrades to SELL, target cut 40%!"
     }};
 

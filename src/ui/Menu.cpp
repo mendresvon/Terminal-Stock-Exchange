@@ -182,7 +182,7 @@ void Menu::showMarket() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-//  showPortfolio()  —  Full portfolio table with coloured P&L
+//  showPortfolio(): Full portfolio table with coloured P&L
 // ─────────────────────────────────────────────────────────────────────────
 
 void Menu::showPortfolio() {
@@ -262,7 +262,7 @@ void Menu::showPortfolio() {
         std::string pnlStr   = (pnl >= 0.0 ? "+" : "") + fmtDollar(pnl);
         std::string pctStr   = fmtPct(pnlPct);
 
-        // Print row — manually pad colored cells to maintain alignment
+        // Print row: manually pad colored cells to maintain alignment
         auto cell = [&](const std::string& s, int w) {
             std::cout << " " << std::left << std::setw(w) << s
                       << Terminal::CYAN << " \u2551" << Terminal::RESET;
@@ -332,7 +332,7 @@ void Menu::showTradeMenu() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-//  viewAsset()  —  Asset detail panel + chart + trade options
+//  viewAsset(): Asset detail panel + chart + trade options
 // ─────────────────────────────────────────────────────────────────────────
 
 void Menu::viewAsset(const std::string& symbol) {
@@ -444,7 +444,7 @@ void Menu::promptBuy(const std::string& symbol) {
     auto player = std::dynamic_pointer_cast<PlayerTrader>(user);
 
     if (!asset || !player) {
-        Terminal::printError("Buy unavailable — not logged in as a player.");
+        Terminal::printError("Buy unavailable: not logged in as a player.");
         waitForEnter();
         return;
     }
@@ -498,7 +498,7 @@ void Menu::promptBuy(const std::string& symbol) {
                                    + " @ " + fmtDollar(price)
                                    + "  (fee: " + fmtDollar(fee) + ")");
         } else {
-            Terminal::printError("Transaction failed — insufficient funds.");
+            Terminal::printError("Transaction failed: insufficient funds.");
         }
     } else {
         std::cout << "  " << Terminal::DIM << "Order cancelled." << Terminal::RESET << "\n";
@@ -517,7 +517,7 @@ void Menu::promptSell(const std::string& symbol) {
     auto player = std::dynamic_pointer_cast<PlayerTrader>(user);
 
     if (!asset || !player) {
-        Terminal::printError("Sell unavailable — not logged in as a player.");
+        Terminal::printError("Sell unavailable: not logged in as a player.");
         waitForEnter();
         return;
     }
@@ -655,7 +655,7 @@ void Menu::showAdminPanel() {
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
             if (engine.getAsset(sym)) {
-                Terminal::printWarning(sym + " already exists — overwriting.");
+                Terminal::printWarning(sym + " already exists: overwriting.");
             }
 
             std::shared_ptr<FinancialAsset> newAsset;
@@ -763,7 +763,7 @@ void Menu::handleLogin() {
 
         if (choice == 2) {
             handleRegister();
-            // handleRegister sets currentUser on success — jump to main menu
+            // handleRegister sets currentUser on success: jump to main menu
             if (engine.getCurrentUser()) return;
             continue;
         }
@@ -868,7 +868,7 @@ int Menu::getMenuChoice(int min, int max) {
     while (true) {
         std::cin >> choice;
         if (std::cin.eof()) {
-            // stdin exhausted (piped/redirected input) — exit gracefully
+            // stdin exhausted (piped/redirected input): exit gracefully
             running = false;
             return min;
         }
@@ -890,7 +890,7 @@ void Menu::waitForEnter() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-//  showTradeHistory()  —  Timestamped transaction log table (Epic 3)
+//  showTradeHistory(): Timestamped transaction log table (Epic 3)
 // ─────────────────────────────────────────────────────────────────────────
 
 void Menu::showTradeHistory() {
@@ -964,7 +964,7 @@ void Menu::showTradeHistory() {
         priceStr << "$" << std::fixed << std::setprecision(2) << rec.price;
 
         std::cout << Terminal::CYAN << "\u2551" << Terminal::RESET;
-        cell(rec.timestamp.empty() ? "—" : rec.timestamp, W_TS);
+        cell(rec.timestamp.empty() ? "-" : rec.timestamp, W_TS);
         colorCell(rec.type,              W_TY, typeColor);
         cell(rec.symbol,                 W_SY);
         cell(std::to_string(rec.quantity), W_QT);

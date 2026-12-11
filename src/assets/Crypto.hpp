@@ -3,7 +3,7 @@
 #include "FinancialAsset.hpp"
 
 // ──────────────────────────────────────────────────────────────
-//  Crypto  —  Cryptocurrency with high volatility and 24/7 trading
+//  Crypto: Cryptocurrency with high volatility and 24/7 trading
 // ──────────────────────────────────────────────────────────────
 
 class Crypto : public FinancialAsset {

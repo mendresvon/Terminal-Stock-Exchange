@@ -3,7 +3,7 @@
 #include "engine/MarketEngine.hpp"
 
 // ─────────────────────────────────────────────────────────────────
-//  Menu  —  Main interactive loop and sub-menu dispatcher
+//  Menu: Main interactive loop and sub-menu dispatcher
 // ─────────────────────────────────────────────────────────────────
 
 class Menu {
