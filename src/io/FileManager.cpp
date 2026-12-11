@@ -217,6 +217,8 @@ std::vector<std::shared_ptr<Account>> FileManager::loadAccounts() {
         if (line.empty() || line[0] == '#') continue;
 
         auto parts = split(line, '|');
+        // An empty portfolio leaves a trailing '|', which split() drops.
+        if (parts.size() == 4) parts.emplace_back();
         if (parts.size() < 5) continue;
 
         const std::string& type         = parts[0];
