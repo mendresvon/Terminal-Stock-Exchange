@@ -2,7 +2,7 @@
 
 A C++17 trading simulator that runs in the terminal: register an account, buy and sell stocks, crypto, and ETFs, and advance the market one day at a time.
 
-[Architecture notes](docs/architecture.md) · [Portfolio](https://von-mendres-portfolio.vercel.app)
+[Architecture notes](docs/architecture.md) · [Portfolio](https://vonmendres.com)
 
 ## Context
 
